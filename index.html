@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surat Weekend 🌊</title>
+<meta name="description" content="Plan our Surat weekend — 12–13 Dec">
+<meta property="og:title" content="Surat Weekend 🌊 12–13 Dec">
+<meta property="og:description" content="Tap to plan our weekend together ❤️">
+<style>
+  :root {
+    --bg1: #1b1036; --bg2: #3a1650; --bg3: #ff7a59;
+    --card: rgba(255,255,255,.09); --card-hi: rgba(255,255,255,.18);
+    --line: rgba(255,255,255,.16); --text: #fff; --muted: rgba(255,255,255,.68);
+    --accent: #ffb86b; --accent2: #ff5f8f; --ok: #7ef0c1;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text); background: var(--bg1); overflow-x: hidden;
+  }
+  .sky {
+    position: fixed; inset: 0; z-index: -2;
+    background: radial-gradient(120% 80% at 50% 110%, var(--bg3) 0%, #c2416b 28%, var(--bg2) 55%, var(--bg1) 100%);
+    animation: breathe 12s ease-in-out infinite alternate;
+  }
+  @keyframes breathe { to { filter: hue-rotate(-18deg) saturate(1.15); } }
+  .sun {
+    position: fixed; left: 50%; bottom: -90px; width: 260px; height: 260px; margin-left: -130px; z-index: -1;
+    border-radius: 50%; background: radial-gradient(circle, #ffe3a3 0%, #ffb86b 45%, rgba(255,122,89,0) 70%);
+    animation: rise 6s ease-in-out infinite alternate; opacity: .8;
+  }
+  @keyframes rise { to { transform: translateY(-18px) scale(1.04); } }
+  .waves { position: fixed; left: 0; right: 0; bottom: 0; height: 70px; z-index: -1; opacity: .35; }
+  .waves path { animation: wave 7s linear infinite; }
+  @keyframes wave { to { transform: translateX(-50%); } }
+  .float { position: fixed; z-index: -1; font-size: 18px; opacity: 0; animation: floatUp 9s linear infinite; }
+  @keyframes floatUp { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .55; } 100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; } }
+
+  .wrap { max-width: 520px; margin: 0 auto; padding: 18px 16px 120px; min-height: 100%; }
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .bar { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .count { font-size: 12px; color: var(--muted); min-width: 42px; text-align: right; }
+  .back { border: 0; background: var(--card); color: var(--text); width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+  .back:disabled { opacity: 0; pointer-events: none; }
+
+  .screen { animation: in .55s cubic-bezier(.2,.8,.2,1) both; }
+  .screen.out { animation: out .28s ease-in both; }
+  @keyframes in { from { opacity: 0; transform: translateX(40px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes out { to { opacity: 0; transform: translateX(-40px) scale(.98); } }
+
+  .hero { text-align: center; padding-top: 9vh; }
+  .hero .big { font-size: 64px; animation: bob 2.4s ease-in-out infinite; display: inline-block; }
+  @keyframes bob { 50% { transform: translateY(-8px) rotate(-4deg); } }
+  h1 { font-size: 34px; line-height: 1.1; margin: 14px 0 8px; letter-spacing: -.5px; }
+  h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0 auto 26px; max-width: 360px; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; }
+  .chip { font-size: 13px; padding: 7px 12px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); animation: pop .5s both; }
+  .chip:nth-child(2) { animation-delay: .1s; } .chip:nth-child(3) { animation-delay: .2s; } .chip:nth-child(4) { animation-delay: .3s; }
+  @keyframes pop { from { opacity: 0; transform: scale(.6); } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 17px; color: #2a0f2e;
+    padding: 16px 26px; border-radius: 18px; min-width: 220px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    box-shadow: 0 10px 30px rgba(255,95,143,.35); transition: transform .15s;
+  }
+  .btn:active { transform: scale(.96); }
+  .btn.ghost { background: var(--card); color: var(--text); box-shadow: none; border: 1px solid var(--line); }
+  .pulse { animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 10px 30px rgba(255,95,143,.35); } 50% { box-shadow: 0 10px 44px rgba(255,184,107,.65); } }
+
+  .day { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .q { font-size: 26px; line-height: 1.2; margin: 0 0 4px; }
+  .when { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .opts { display: grid; gap: 12px; }
+  .opt {
+    position: relative; display: flex; gap: 14px; align-items: center; text-align: left; width: 100%;
+    padding: 15px 16px; border-radius: 20px; cursor: pointer; color: var(--text); font: inherit;
+    background: var(--card); border: 1.5px solid var(--line);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    animation: rise-in .5s cubic-bezier(.2,.8,.2,1) both; transition: transform .15s, background .2s, border-color .2s;
+  }
+  .opt:active { transform: scale(.98); }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } }
+  .opt .em { font-size: 30px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: rgba(255,255,255,.1); flex: none; }
+  .opt b { display: block; font-size: 16.5px; margin-bottom: 2px; }
+  .opt small { color: var(--muted); font-size: 13px; line-height: 1.35; display: block; }
+  .opt .tag { display: inline-block; font-size: 11px; font-weight: 700; color: #2a0f2e; background: var(--accent); padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+  .opt .tick { position: absolute; right: 14px; top: 14px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; transition: all .25s; }
+  .opt.sel { background: var(--card-hi); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,184,107,.15); }
+  .opt.sel .tick { background: var(--ok); border-color: var(--ok); color: #123; transform: scale(1.15); }
+  .opt.sel .em { animation: wiggle .5s; }
+  @keyframes wiggle { 30% { transform: rotate(-12deg) scale(1.15); } 60% { transform: rotate(10deg); } }
+
+  .note { margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center; }
+  .fixed-cta { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(27,16,54,.92) 40%); display: flex; justify-content: center; }
+  .fixed-cta .btn { width: 100%; max-width: 488px; }
+  .btn:disabled { opacity: .45; filter: grayscale(.4); }
+
+  .sum h2 { font-size: 28px; margin: 4px 0 6px; }
+  .tl { position: relative; margin: 20px 0 10px; padding-left: 22px; }
+  .tl::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--accent), var(--accent2)); border-radius: 2px; }
+  .tl h3 { font-size: 13px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--accent); margin: 18px 0 8px -22px; }
+  .row { position: relative; padding: 10px 12px; margin-bottom: 8px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); animation: rise-in .5s both; }
+  .row::before { content: ""; position: absolute; left: -20px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 4px rgba(255,95,143,.25); }
+  .row .t { font-size: 12px; color: var(--muted); }
+  .row .v { font-size: 15px; font-weight: 600; }
+  textarea { width: 100%; min-height: 70px; margin-top: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 15px; resize: vertical; }
+  textarea::placeholder { color: var(--muted); }
+  .edit { background: none; border: 0; color: var(--accent); font: inherit; font-size: 14px; cursor: pointer; padding: 6px 0; }
+  .confetti { position: fixed; top: -10px; width: 9px; height: 14px; z-index: 50; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="sky"></div><div class="sun"></div>
+<svg class="waves" viewBox="0 0 1200 70" preserveAspectRatio="none"><path fill="#fff" d="M0 35 Q150 5 300 35 T600 35 T900 35 T1200 35 T1500 35 T1800 35 T2100 35 T2400 35 V70 H0Z"/></svg>
+<div class="wrap" id="app"></div>
+<div class="fixed-cta" id="cta" hidden></div>
+
+<script>
+const PHONE = "918306585722"; // replies come back to this WhatsApp number
+
+const STEPS = [
+  { day: "Saturday · 12 Dec", q: "First bite in Surat? 🥟", when: "~10:30 AM · right after I reach", key: "Sat breakfast", opts: [
+    ["🥟", "Real Surti Locho", "4.8★ · Surat's famous breakfast · 2 min from hotel", "Must try"],
+    ["☕", "Café brunch at GAG Coffee Co.", "4.8★ · coffee, sandwiches, chill vibe"],
+    ["🧆", "Khaman & locho at Jai Gopinath", "4.4★ · Aagam Arcade, Vesu"],
+  ]},
+  { day: "Saturday · 12 Dec", q: "Lunch where? 🍽️", when: "~1:30 PM · after check-in", key: "Sat lunch", opts: [
+    ["🌿", "Vellora Café & Restro", "4.8★ · pretty café, multi-cuisine", "Vibe"],
+    ["🥥", "Thalaivaa – South Indian", "4.7★ · dosa, idli, filter coffee"],
+    ["🍕", "BADBOY Pizza", "4.7★ · loaded pizzas, casual"],
+    ["🍛", "Mehfil by Maharaja Palace", "4.9★ · North Indian, top rated"],
+  ]},
+  { day: "Saturday · 12 Dec", q: "Afternoon plan? ✨", when: "~3:00 PM", key: "Sat afternoon", opts: [
+    ["🛍️", "Shopping at VR Surat mall", "4.5★ · best mall in Surat, 9 min away", "Popular"],
+    ["😴", "Chill at the hotel", "rest up before the evening"],
+    ["🔭", "Science Centre & planetarium", "4.3★ · 7 min away, fun & nerdy"],
+  ]},
+  { day: "Saturday · 12 Dec", q: "Sunset spot? 🌅", when: "~5:00 PM · sunset at 5:58", key: "Sat sunset", opts: [
+    ["🌊", "Dumas Beach", "sea breeze + hot bhajiya & roasted corn", "Romantic"],
+    ["🏞️", "Gopi Talav lakeside", "lake walk + evening food stalls"],
+    ["🌆", "Rooftop café instead", "sunset with a view, no sand 😄"],
+  ]},
+  { day: "Saturday · 12 Dec", q: "Coffee after sunset? ☕", when: "~7:00 PM", key: "Sat evening café", opts: [
+    ["🍃", "Café Pulp", "4.7★ · behind VR Mall, cozy garden vibe"],
+    ["🫖", "ChaiPort Dumas", "4.8★ · chai, snacks, cute café"],
+    ["🙅", "Skip — straight to dinner", "save the appetite"],
+  ]},
+  { day: "Saturday · 12 Dec", q: "Dinner date? 🌃", when: "~8:30 PM", key: "Sat dinner", opts: [
+    ["🌇", "Sky Altitude – rooftop lounge", "4.3★ · 6th floor, city lights, near hotel", "View"],
+    ["🕯️", "ZERO The Restaurant", "4.5★ · romantic, VIP Road, can reserve"],
+    ["🍝", "Aventino Forno", "4.8★ · Italian, wood-fired pizza & pasta"],
+    ["👑", "Mehfil / Royal Maharaja Palace", "4.9★ · rich North Indian / veg"],
+  ]},
+  { day: "Saturday · 12 Dec", q: "Something sweet? 🍫", when: "~10:15 PM", key: "Sat dessert", opts: [
+    ["🥤", "Surti cold cocoa – Maa Cold Coco", "4.8★ · a Surat classic", "Must try"],
+    ["🧇", "Waff's Street waffles", "4.8★ · near Rebounce"],
+    ["😌", "Too full, back to hotel", "movie night in the room?"],
+  ]},
+  { day: "Sunday · 13 Dec", q: "Sunday breakfast? 🌞", when: "~9:00 AM", key: "Sun breakfast", opts: [
+    ["🌾", "Ponk vada – winter special", "only in Dec–Jan! Dattatrey Ponk, 4.4★", "Seasonal"],
+    ["🥟", "Locho again", "because once is not enough"],
+    ["🥪", "Coffee & sandwich at Last Bite Café", "4.8★ · easy & quick"],
+  ]},
+  { day: "Sunday · 13 Dec", q: "Late morning? 🛍️", when: "~10:30 AM · after checkout", key: "Sun morning", opts: [
+    ["🛒", "Café + Miniso & The Souled Store", "4.8★ shops, all within 5 min"],
+    ["🔭", "Science Centre", "planetarium & exhibits"],
+    ["☕", "Just slow coffee & talks", "no rush, no plans"],
+  ]},
+  { day: "Sunday · 13 Dec", q: "Which movie? 🎬", when: "~12:30 PM · Rajhans Cinemas", key: "Movie", opts: [
+    ["💞", "Yeh Prem Mol Liya", "Romantic family drama · 12:30 PM · Rajhans Precia · ends ~3:35", "Couple pick"],
+    ["🎶", "Eetha", "Musical drama · 12:30 PM · Rajhans Vesu · ends ~3:35"],
+    ["🔫", "Gunmaaster G9", "Action-romance (A) · 12:30 PM · Precia · ends ~3:05"],
+    ["🕵️", "Pyaade", "Crime thriller · 12:35 PM · Precia · ends ~2:55"],
+    ["🏹", "Ramayana in IMAX", "Big-screen epic · 10:30 AM · Precia · ends ~1:55"],
+    ["🙈", "No movie, more roaming", "beach / mall / café hopping"],
+  ]},
+  { day: "Sunday · 13 Dec", q: "Last lunch together? 🍕", when: "~3:40 PM · before I leave", key: "Sun lunch", opts: [
+    ["🍝", "Aventino Forno", "4.8★ · Italian · same building as Rajhans Vesu"],
+    ["🍛", "Mehfil", "4.9★ · North Indian · same building"],
+    ["🥗", "Royal Maharaja Palace", "4.7★ · pure veg thali & more"],
+    ["🌯", "Quick street food", "dabeli, egg dishes, chaat on VIP Road"],
+  ]},
+];
+
+const KEY = "surat-weekend-v1";
+let picks = {};
+try { picks = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { picks = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} };
+
+const app = document.getElementById("app");
+const cta = document.getElementById("cta");
+let idx = -1;
+
+function shell(inner, showTop = true) {
+  const pct = idx < 0 ? 0 : Math.round(((idx + 1) / STEPS.length) * 100);
+  const top = showTop ? `<div class="top">
+      <button class="back" id="back" ${idx <= 0 && idx !== STEPS.length ? "" : ""} aria-label="Back">←</button>
+      <div class="bar"><i style="width:${Math.min(pct, 100)}%"></i></div>
+      <div class="count">${Math.min(idx + 1, STEPS.length)}/${STEPS.length}</div></div>` : "";
+  return top + `<div class="screen" id="screen">${inner}</div>`;
+}
+
+function go(n) {
+  const s = document.getElementById("screen");
+  const render = () => { idx = n; draw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  if (s) { s.classList.add("out"); setTimeout(render, 220); } else render();
+}
+
+function draw() {
+  if (idx < 0) return intro();
+  if (idx >= STEPS.length) return summary();
+  const st = STEPS[idx];
+  const opts = st.opts.map((o, i) => `
+    <button class="opt ${picks[st.key] === o[1] ? "sel" : ""}" data-v="${o[1]}" style="animation-delay:${.08 * i + .1}s">
+      <span class="em">${o[0]}</span>
+      <span><b>${o[1]}${o[3] ? `<span class="tag">${o[3]}</span>` : ""}</b><small>${o[2]}</small></span>
+      <span class="tick">✓</span>
+    </button>`).join("");
+  app.innerHTML = shell(`
+    <div class="day">${st.day}</div>
+    <h2 class="q">${st.q}</h2>
+    <div class="when">${st.when}</div>
+    <div class="opts">${opts}</div>
+    <div class="note">Tap one · you can change it later</div>`);
+  document.getElementById("back").onclick = () => go(idx - 1);
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    picks[st.key] = b.dataset.v; save();
+    app.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
+    if (navigator.vibrate) navigator.vibrate(12);
+    setNext(true);
+    setTimeout(() => go(idx + 1), 420);
+  });
+  cta.hidden = false;
+  cta.innerHTML = `<button class="btn" id="next">${idx === STEPS.length - 1 ? "See our plan ✨" : "Next →"}</button>`;
+  setNext(!!picks[st.key]);
+  document.getElementById("next").onclick = () => go(idx + 1);
+}
+
+function setNext(on) { const n = document.getElementById("next"); if (n) n.disabled = !on; }
+
+function intro() {
+  cta.hidden = true;
+  app.innerHTML = `<div class="screen hero" id="screen">
+    <div class="big">🌊</div>
+    <h1>Our <span>Surat</span> weekend</h1>
+    <p class="sub">12–13 December. I made a little plan — you pick what we do, where we eat, and which movie we watch. 💕</p>
+    <div class="chips"><span class="chip">🥟 Food</span><span class="chip">🌅 Sunset</span><span class="chip">🌃 Dinner date</span><span class="chip">🎬 Movie</span></div>
+    <button class="btn pulse" id="start">Let's plan ✨</button>
+    <p class="note">takes 1 minute · ${STEPS.length} quick picks</p>
+  </div>`;
+  document.getElementById("start").onclick = () => go(0);
+}
+
+function summary() {
+  const fmt = d => STEPS.filter(s => s.day.startsWith(d)).map((s, i) => `
+    <div class="row" style="animation-delay:${.07 * i}s"><div class="t">${s.when.split("·")[0].trim()}</div>
+    <div class="v">${picks[s.key] || "—"}</div></div>`).join("");
+  app.innerHTML = shell(`<div class="sum">
+      <div class="day">All set</div>
+      <h2>Our plan 💕</h2>
+      <div class="sub" style="margin:0">Looks perfect. Send it to me and I'll book everything.</div>
+      <div class="tl"><h3>Saturday · 12 Dec</h3>${fmt("Saturday")}<h3>Sunday · 13 Dec</h3>${fmt("Sunday")}</div>
+      <textarea id="msg" placeholder="Anything else? (optional) ✍️"></textarea>
+      <button class="edit" id="redo">↺ Change my picks</button>
+    </div>`);
+  document.getElementById("back").onclick = () => go(STEPS.length - 1);
+  document.getElementById("redo").onclick = () => go(0);
+  cta.hidden = false;
+  cta.innerHTML = `<button class="btn pulse" id="send">Send my picks on WhatsApp 💌</button>`;
+  document.getElementById("send").onclick = () => {
+    const lines = ["💕 *Our Surat weekend plan*", "", "*Saturday 12 Dec*"];
+    STEPS.forEach((s, i) => {
+      if (i === STEPS.findIndex(x => x.day.startsWith("Sunday"))) lines.push("", "*Sunday 13 Dec*");
+      lines.push(`• ${s.when.split("·")[0].trim()} — ${picks[s.key] || "you decide"}`);
+    });
+    const extra = document.getElementById("msg").value.trim();
+    if (extra) lines.push("", "📝 " + extra);
+    window.location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+  };
+  confetti();
+}
+
+function confetti() {
+  const colors = ["#ffb86b", "#ff5f8f", "#7ef0c1", "#ffe3a3", "#b48cff"];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = 2 + Math.random() * 2.5 + "s";
+    c.style.animationDelay = Math.random() * .6 + "s";
+    c.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5500);
+  }
+}
+
+// floating hearts in the background
+["💕", "✨", "🌸", "💖", "⭐"].forEach((e, i) => {
+  for (let k = 0; k < 2; k++) {
+    const f = document.createElement("div");
+    f.className = "float"; f.textContent = e;
+    f.style.left = (10 + Math.random() * 80) + "vw"; f.style.bottom = "-30px";
+    f.style.animationDelay = (i * 1.7 + k * 4.5) + "s";
+    document.body.appendChild(f);
+  }
+});
+
+draw();
+</script>
+</body>
+</html>
