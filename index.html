@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Surat Weekend 🌊</title>
+<meta name="theme-color" content="#ff5f8f">
 <meta name="description" content="Plan our Surat weekend — 12–13 Dec">
 <meta property="og:title" content="Surat Weekend 🌊 12–13 Dec">
 <meta property="og:description" content="Tap to plan our weekend together ❤️">
@@ -20,23 +21,43 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: var(--text); background: var(--bg1); overflow-x: hidden;
   }
-  .sky {
-    position: fixed; inset: 0; z-index: -2;
-    background: radial-gradient(120% 80% at 50% 110%, var(--bg3) 0%, #c2416b 28%, var(--bg2) 55%, var(--bg1) 100%);
-    animation: breathe 12s ease-in-out infinite alternate;
+  @property --accent { syntax: "<color>"; inherits: true; initial-value: #ffb86b; }
+  @property --accent2 { syntax: "<color>"; inherits: true; initial-value: #ff5f8f; }
+  :root { transition: --accent 1.2s, --accent2 1.2s; }
+
+  /* ---------- mood scenery: two sky layers cross-fade between moods ---------- */
+  .sky { position: fixed; inset: 0; z-index: -5; transition: opacity 1.4s ease; animation: breathe 12s ease-in-out infinite alternate; }
+  @keyframes breathe { to { filter: hue-rotate(-14deg) saturate(1.12); } }
+  .orb {
+    position: fixed; left: 50%; z-index: -4; border-radius: 50%; pointer-events: none;
+    transition: bottom 1.6s cubic-bezier(.3,.8,.2,1), left 1.6s cubic-bezier(.3,.8,.2,1), width 1.6s, height 1.6s, margin-left 1.6s, opacity 1.2s, background 1.2s, box-shadow 1.2s;
+    animation: hover 6s ease-in-out infinite alternate;
   }
-  @keyframes breathe { to { filter: hue-rotate(-18deg) saturate(1.15); } }
-  .sun {
-    position: fixed; left: 50%; bottom: -90px; width: 260px; height: 260px; margin-left: -130px; z-index: -1;
-    border-radius: 50%; background: radial-gradient(circle, #ffe3a3 0%, #ffb86b 45%, rgba(255,122,89,0) 70%);
-    animation: rise 6s ease-in-out infinite alternate; opacity: .8;
-  }
-  @keyframes rise { to { transform: translateY(-18px) scale(1.04); } }
-  .waves { position: fixed; left: 0; right: 0; bottom: 0; height: 70px; z-index: -1; opacity: .35; }
+  @keyframes hover { to { transform: translateY(-14px) scale(1.04); } }
+  .waves { position: fixed; left: 0; right: 0; bottom: 0; height: 80px; z-index: -3; opacity: 0; transition: opacity 1.2s; }
+  .waves.on { opacity: .38; }
   .waves path { animation: wave 7s linear infinite; }
+  .waves path + path { animation-duration: 11s; opacity: .6; }
   @keyframes wave { to { transform: translateX(-50%); } }
-  .float { position: fixed; z-index: -1; font-size: 18px; opacity: 0; animation: floatUp 9s linear infinite; }
-  @keyframes floatUp { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .55; } 100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; } }
+  .fx { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+  .fx > * { position: absolute; transition: opacity 1s; }
+  .fx.dim > * { opacity: 0 !important; animation-play-state: paused; }
+
+  .p-float { bottom: -40px; animation: floatUp linear infinite; }
+  @keyframes floatUp { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .6; } 100% { transform: translateY(-115vh) rotate(40deg); opacity: 0; } }
+  .p-fall { top: -40px; animation: fallDown linear infinite; }
+  @keyframes fallDown { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .85; } 100% { transform: translateY(115vh) rotate(260deg); opacity: .2; } }
+  .p-twinkle { animation: twinkle ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: .1; transform: scale(.6); } 50% { opacity: .95; transform: scale(1.1); } }
+  .p-steam { bottom: 8vh; width: 70px; height: 150px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,.28), transparent 65%); filter: blur(8px); animation: steam ease-in infinite; }
+  @keyframes steam { 0% { transform: translate(0,0) scale(.5); opacity: 0; } 30% { opacity: .7; } 100% { transform: translate(30px,-60vh) scale(1.6); opacity: 0; } }
+  .p-bokeh { border-radius: 50%; filter: blur(3px); animation: drift ease-in-out infinite alternate; }
+  @keyframes drift { 0% { transform: translate(0,0); opacity: .15; } 100% { transform: translate(24px,-30px); opacity: .55; } }
+  .p-beam { bottom: -10vh; width: 34vw; height: 130vh; transform-origin: 50% 100%; background: linear-gradient(to top, rgba(255,240,200,.16), transparent 70%); filter: blur(6px); clip-path: polygon(42% 100%, 58% 100%, 100% 0, 0 0); animation: sweep ease-in-out infinite alternate; }
+  @keyframes sweep { 0% { transform: rotate(-24deg); opacity: .5; } 100% { transform: rotate(24deg); opacity: .8; } }
+  .p-shine { width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px rgba(255,255,255,.8); animation: twinkle ease-in-out infinite; }
+  .p-grain { inset: -50%; width: 200%; height: 200%; opacity: .06 !important; background-image: radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px); background-size: 3px 3px; animation: grain .4s steps(2) infinite; }
+  @keyframes grain { to { transform: translate(-3%, 2%); } }
 
   .wrap { max-width: 520px; margin: 0 auto; padding: 18px 16px 120px; min-height: 100%; }
   .top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -119,8 +140,10 @@
 </style>
 </head>
 <body>
-<div class="sky"></div><div class="sun"></div>
-<svg class="waves" viewBox="0 0 1200 70" preserveAspectRatio="none"><path fill="#fff" d="M0 35 Q150 5 300 35 T600 35 T900 35 T1200 35 T1500 35 T1800 35 T2100 35 T2400 35 V70 H0Z"/></svg>
+<div class="sky" id="skyA"></div><div class="sky" id="skyB" style="opacity:0"></div>
+<div class="orb" id="orb"></div>
+<svg class="waves" id="waves" viewBox="0 0 1200 80" preserveAspectRatio="none"><path fill="#fff" d="M0 40 Q150 10 300 40 T600 40 T900 40 T1200 40 T1500 40 T1800 40 T2100 40 T2400 40 V80 H0Z"/><path fill="#fff" d="M0 52 Q200 30 400 52 T800 52 T1200 52 T1600 52 T2000 52 T2400 52 V80 H0Z"/></svg>
+<div class="fx" id="fx"></div>
 <div class="wrap" id="app"></div>
 <div class="fixed-cta" id="cta" hidden></div>
 
@@ -128,54 +151,54 @@
 const PHONE = "918306585722"; // replies come back to this WhatsApp number
 
 const STEPS = [
-  { day: "Saturday · 12 Dec", q: "First bite in Surat? 🥟", when: "~10:30 AM · right after I reach", key: "Sat breakfast", opts: [
+  { day: "Saturday · 12 Dec", q: "First bite in Surat? 🥟", when: "~10:30 AM · right after I reach", key: "Sat breakfast", mood: "sunrise", opts: [
     ["🥟", "Real Surti Locho", "4.8★ · Surat's famous breakfast · 2 min from hotel", "Must try"],
     ["☕", "Café brunch at GAG Coffee Co.", "4.8★ · coffee, sandwiches, chill vibe"],
     ["🧆", "Khaman & locho at Jai Gopinath", "4.4★ · Aagam Arcade, Vesu"],
   ]},
-  { day: "Saturday · 12 Dec", q: "Lunch where? 🍽️", when: "~1:30 PM · after check-in", key: "Sat lunch", opts: [
+  { day: "Saturday · 12 Dec", q: "Lunch where? 🍽️", when: "~1:30 PM · after check-in", key: "Sat lunch", mood: "noon", opts: [
     ["🌿", "Vellora Café & Restro", "4.8★ · pretty café, multi-cuisine", "Vibe"],
     ["🥥", "Thalaivaa – South Indian", "4.7★ · dosa, idli, filter coffee"],
     ["🍕", "BADBOY Pizza", "4.7★ · loaded pizzas, casual"],
     ["🍛", "Mehfil by Maharaja Palace", "4.9★ · North Indian, top rated"],
   ]},
-  { day: "Saturday · 12 Dec", q: "Afternoon plan? ✨", when: "~3:00 PM", key: "Sat afternoon", opts: [
+  { day: "Saturday · 12 Dec", q: "Afternoon plan? ✨", when: "~3:00 PM", key: "Sat afternoon", mood: "glam", opts: [
     ["🛍️", "Shopping at VR Surat mall", "4.5★ · best mall in Surat, 9 min away", "Popular"],
     ["😴", "Chill at the hotel", "rest up before the evening"],
     ["🔭", "Science Centre & planetarium", "4.3★ · 7 min away, fun & nerdy"],
   ]},
-  { day: "Saturday · 12 Dec", q: "Sunset spot? 🌅", when: "~5:00 PM · sunset at 5:58", key: "Sat sunset", opts: [
+  { day: "Saturday · 12 Dec", q: "Sunset spot? 🌅", when: "~5:00 PM · sunset at 5:58", key: "Sat sunset", mood: "sunset", opts: [
     ["🌊", "Dumas Beach", "sea breeze + hot bhajiya & roasted corn", "Romantic"],
     ["🏞️", "Gopi Talav lakeside", "lake walk + evening food stalls"],
     ["🌆", "Rooftop café instead", "sunset with a view, no sand 😄"],
   ]},
-  { day: "Saturday · 12 Dec", q: "Coffee after sunset? ☕", when: "~7:00 PM", key: "Sat evening café", opts: [
+  { day: "Saturday · 12 Dec", q: "Coffee after sunset? ☕", when: "~7:00 PM", key: "Sat evening café", mood: "cafe", opts: [
     ["🍃", "Café Pulp", "4.7★ · behind VR Mall, cozy garden vibe"],
     ["🫖", "ChaiPort Dumas", "4.8★ · chai, snacks, cute café"],
     ["🙅", "Skip — straight to dinner", "save the appetite"],
   ]},
-  { day: "Saturday · 12 Dec", q: "Dinner date? 🌃", when: "~8:30 PM", key: "Sat dinner", opts: [
+  { day: "Saturday · 12 Dec", q: "Dinner date? 🌃", when: "~8:30 PM", key: "Sat dinner", mood: "night", opts: [
     ["🌇", "Sky Altitude – rooftop lounge", "4.3★ · 6th floor, city lights, near hotel", "View"],
     ["🕯️", "ZERO The Restaurant", "4.5★ · romantic, VIP Road, can reserve"],
     ["🍝", "Aventino Forno", "4.8★ · Italian, wood-fired pizza & pasta"],
     ["👑", "Mehfil / Royal Maharaja Palace", "4.9★ · rich North Indian / veg"],
   ]},
-  { day: "Saturday · 12 Dec", q: "Something sweet? 🍫", when: "~10:15 PM", key: "Sat dessert", opts: [
+  { day: "Saturday · 12 Dec", q: "Something sweet? 🍫", when: "~10:15 PM", key: "Sat dessert", mood: "sweet", opts: [
     ["🥤", "Surti cold cocoa – Maa Cold Coco", "4.8★ · a Surat classic", "Must try"],
     ["🧇", "Waff's Street waffles", "4.8★ · near Rebounce"],
     ["😌", "Too full, back to hotel", "movie night in the room?"],
   ]},
-  { day: "Sunday · 13 Dec", q: "Sunday breakfast? 🌞", when: "~9:00 AM", key: "Sun breakfast", opts: [
+  { day: "Sunday · 13 Dec", q: "Sunday breakfast? 🌞", when: "~9:00 AM", key: "Sun breakfast", mood: "sunrise", opts: [
     ["🌾", "Ponk vada – winter special", "only in Dec–Jan! Dattatrey Ponk, 4.4★", "Seasonal"],
     ["🥟", "Locho again", "because once is not enough"],
     ["🥪", "Coffee & sandwich at Last Bite Café", "4.8★ · easy & quick"],
   ]},
-  { day: "Sunday · 13 Dec", q: "Late morning? 🛍️", when: "~10:30 AM · after checkout", key: "Sun morning", opts: [
+  { day: "Sunday · 13 Dec", q: "Late morning? 🛍️", when: "~10:30 AM · after checkout", key: "Sun morning", mood: "breeze", opts: [
     ["🛒", "Café + Miniso & The Souled Store", "4.8★ shops, all within 5 min"],
     ["🔭", "Science Centre", "planetarium & exhibits"],
     ["☕", "Just slow coffee & talks", "no rush, no plans"],
   ]},
-  { day: "Sunday · 13 Dec", q: "Which movie? 🎬", when: "~12:30 PM · Rajhans Cinemas", key: "Movie", opts: [
+  { day: "Sunday · 13 Dec", q: "Which movie? 🎬", when: "~12:30 PM · Rajhans Cinemas", key: "Movie", mood: "cinema", opts: [
     ["💞", "Yeh Prem Mol Liya", "Romantic family drama · 12:30 PM · Rajhans Precia · ends ~3:35", "Couple pick"],
     ["🎶", "Eetha", "Musical drama · 12:30 PM · Rajhans Vesu · ends ~3:35"],
     ["🔫", "Gunmaaster G9", "Action-romance (A) · 12:30 PM · Precia · ends ~3:05"],
@@ -183,7 +206,7 @@ const STEPS = [
     ["🏹", "Ramayana in IMAX", "Big-screen epic · 10:30 AM · Precia · ends ~1:55"],
     ["🙈", "No movie, more roaming", "beach / mall / café hopping"],
   ]},
-  { day: "Sunday · 13 Dec", q: "Last lunch together? 🍕", when: "~3:40 PM · before I leave", key: "Sun lunch", opts: [
+  { day: "Sunday · 13 Dec", q: "Last lunch together? 🍕", when: "~3:40 PM · before I leave", key: "Sun lunch", mood: "golden", opts: [
     ["🍝", "Aventino Forno", "4.8★ · Italian · same building as Rajhans Vesu"],
     ["🍛", "Mehfil", "4.9★ · North Indian · same building"],
     ["🥗", "Royal Maharaja Palace", "4.7★ · pure veg thali & more"],
@@ -219,6 +242,7 @@ function draw() {
   if (idx < 0) return intro();
   if (idx >= STEPS.length) return summary();
   const st = STEPS[idx];
+  setMood(st.mood);
   const opts = st.opts.map((o, i) => `
     <button class="opt ${picks[st.key] === o[1] ? "sel" : ""}" data-v="${o[1]}" style="animation-delay:${.08 * i + .1}s">
       <span class="em">${o[0]}</span>
@@ -248,6 +272,7 @@ function draw() {
 function setNext(on) { const n = document.getElementById("next"); if (n) n.disabled = !on; }
 
 function intro() {
+  setMood("sunset");
   cta.hidden = true;
   app.innerHTML = `<div class="screen hero" id="screen">
     <div class="big">🌊</div>
@@ -261,6 +286,7 @@ function intro() {
 }
 
 function summary() {
+  setMood("love");
   const fmt = d => STEPS.filter(s => s.day.startsWith(d)).map((s, i) => `
     <div class="row" style="animation-delay:${.07 * i}s"><div class="t">${s.when.split("·")[0].trim()}</div>
     <div class="v">${picks[s.key] || "—"}</div></div>`).join("");
@@ -304,16 +330,101 @@ function confetti() {
   }
 }
 
-// floating hearts in the background
-["💕", "✨", "🌸", "💖", "⭐"].forEach((e, i) => {
-  for (let k = 0; k < 2; k++) {
-    const f = document.createElement("div");
-    f.className = "float"; f.textContent = e;
-    f.style.left = (10 + Math.random() * 80) + "vw"; f.style.bottom = "-30px";
-    f.style.animationDelay = (i * 1.7 + k * 4.5) + "s";
-    document.body.appendChild(f);
+// ---------- moods: every question gets its own scenery ----------
+const MOODS = {
+  sunset:  { sky: "radial-gradient(120% 80% at 50% 110%, #ff7a59 0%, #c2416b 28%, #3a1650 55%, #1b1036 100%)",
+             orb: { b: "-90px", s: 260, bg: "radial-gradient(circle, #ffe3a3 0%, #ffb86b 45%, rgba(255,122,89,0) 70%)", o: .85 },
+             waves: true, a: ["#ffb86b", "#ff5f8f"], fx: [["float", ["🐚", "✨", "💕"], 8]] },
+  sunrise: { sky: "linear-gradient(to top, #ffb36b 0%, #e9787a 24%, #6d4f9c 58%, #1f2d5c 100%)",
+             orb: { b: "-60px", s: 230, bg: "radial-gradient(circle, #fff6d5 0%, #ffd27a 42%, rgba(255,180,100,0) 70%)", o: .9 },
+             a: ["#ffd27a", "#ff8f6b"], fx: [["float", ["🌼", "☀️", "✨", "🕊️"], 9], ["shine", null, 10]] },
+  noon:    { sky: "linear-gradient(to bottom, #0c3f6e 0%, #186fa3 50%, #22958f 100%)",
+             orb: { b: "calc(100vh - 110px)", l: "88%", s: 190, bg: "radial-gradient(circle, #fffbe6 0%, #ffe680 30%, rgba(255,230,128,0) 68%)", o: .9 },
+             a: ["#ffe680", "#4fe3c1"], fx: [["float", ["🍃", "🌿", "☁️"], 9]] },
+  glam:    { sky: "radial-gradient(120% 90% at 50% 0%, #7a1fa2 0%, #3b0d5c 50%, #140726 100%)",
+             orb: { o: 0 }, a: ["#f7a8ff", "#ffd36e"],
+             fx: [["shine", null, 26], ["float", ["🛍️", "💎", "✨", "👗"], 9]] },
+  cafe:    { sky: "linear-gradient(to top, #6b3e26 0%, #3b2216 45%, #1a0f0a 100%)",
+             orb: { b: "-140px", s: 320, bg: "radial-gradient(circle, rgba(255,190,120,.55) 0%, rgba(255,160,90,0) 65%)", o: 1 },
+             a: ["#e8b07a", "#ff9b6a"], fx: [["steam", null, 6], ["float", ["☕", "🍪", "🤎"], 6]] },
+  night:   { sky: "linear-gradient(to bottom, #050816 0%, #0d1440 55%, #2a1550 100%)",
+             orb: { b: "calc(100vh - 135px)", l: "84%", s: 64, bg: "radial-gradient(circle, #fffbe8 0%, #e9e4c9 52%, rgba(233,228,201,0) 72%)", o: 1, glow: "0 0 50px 14px rgba(255,250,220,.22)" },
+             a: ["#9fb6ff", "#ff7ab8"], fx: [["shine", null, 40], ["bokeh", null, 14], ["float", ["🌙", "✨", "🍷"], 4]] },
+  sweet:   { sky: "linear-gradient(160deg, #d95a86 0%, #8e2a5b 45%, #3a1426 100%)",
+             orb: { o: 0 }, a: ["#ffd1e0", "#ffb86b"],
+             fx: [["sprinkle", null, 40], ["float", ["🍫", "🍓", "🧁", "🍦"], 7]] },
+  breeze:  { sky: "linear-gradient(to bottom, #1d3b5a 0%, #2f6f8f 50%, #e8957a 100%)",
+             orb: { b: "-70px", s: 230, bg: "radial-gradient(circle, #fff3d6 0%, #ffd9a0 40%, rgba(255,217,160,0) 70%)", o: .85 },
+             a: ["#ffd9a0", "#7fe0d8"], fx: [["float", ["🛍️", "☕", "🌸", "🎈"], 9]] },
+  cinema:  { sky: "radial-gradient(120% 60% at 50% 120%, #6a1020 0%, #1a0a10 45%, #050407 100%)",
+             orb: { o: 0 }, a: ["#ffd166", "#ff4d6d"],
+             fx: [["beam", null, 3], ["float", ["🍿", "🎬", "🎞️", "⭐"], 8], ["grain", null, 1]] },
+  golden:  { sky: "linear-gradient(to top, #ffb347 0%, #e07a3f 28%, #7a2f4f 64%, #2b1236 100%)",
+             orb: { b: "6vh", s: 240, bg: "radial-gradient(circle, #fff0c2 0%, #ffc46b 42%, rgba(255,180,80,0) 70%)", o: .9 },
+             a: ["#ffd27a", "#ff8a5c"], fx: [["float", ["💛", "✨", "🍂", "💕"], 9]] },
+  love:    { sky: "radial-gradient(circle at 50% 30%, #6d1b5a 0%, #36104a 50%, #150a26 100%)",
+             orb: { o: 0 }, a: ["#ff9ac1", "#ffb86b"],
+             fx: [["float", ["💕", "💖", "🌸", "✨", "💌"], 16], ["shine", null, 18]] },
+};
+
+let curMood = null, skyFront = "skyA";
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function spawn(fx, kind, list, n) {
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("div");
+    const dur = { float: rnd(8, 14), sprinkle: rnd(4, 8), shine: rnd(2, 4.5), steam: rnd(4, 7), bokeh: rnd(4, 8), beam: rnd(5, 8), grain: .4 }[kind];
+    el.style.animationDuration = dur + "s";
+    el.style.animationDelay = -rnd(0, dur) + "s";
+    if (kind === "float") {
+      el.className = "p-float"; el.textContent = list[i % list.length];
+      el.style.left = rnd(4, 92) + "vw"; el.style.fontSize = rnd(16, 26) + "px";
+    } else if (kind === "sprinkle") {
+      el.className = "p-fall"; el.style.left = rnd(0, 100) + "vw";
+      el.style.width = "4px"; el.style.height = rnd(10, 16) + "px"; el.style.borderRadius = "3px";
+      el.style.background = ["#ffe3a3", "#7ef0c1", "#b48cff", "#ff9ac1", "#fff"][i % 5];
+    } else if (kind === "shine") {
+      el.className = "p-shine"; el.style.left = rnd(2, 98) + "vw"; el.style.top = rnd(2, 70) + "vh";
+    } else if (kind === "steam") {
+      el.className = "p-steam"; el.style.left = rnd(5, 85) + "vw";
+    } else if (kind === "bokeh") {
+      el.className = "p-bokeh"; const sz = rnd(18, 56);
+      el.style.width = el.style.height = sz + "px"; el.style.left = rnd(0, 95) + "vw"; el.style.top = rnd(62, 96) + "vh";
+      el.style.background = ["rgba(255,200,120,.7)", "rgba(255,120,180,.6)", "rgba(140,180,255,.6)", "rgba(255,240,200,.7)"][i % 4];
+    } else if (kind === "beam") {
+      el.className = "p-beam"; el.style.left = (i * 33) + "vw";
+    } else if (kind === "grain") {
+      el.className = "p-grain";
+    }
+    fx.appendChild(el);
+    requestAnimationFrame(() => { if (kind !== "grain") el.style.opacity = ""; });
   }
-});
+}
+
+function setMood(name) {
+  if (name === curMood) return;
+  curMood = name;
+  const m = MOODS[name];
+  // cross-fade the sky
+  const back = skyFront === "skyA" ? "skyB" : "skyA";
+  const nb = document.getElementById(back), nf = document.getElementById(skyFront);
+  nb.style.background = m.sky; nb.style.opacity = 1; nf.style.opacity = 0; skyFront = back;
+  // sun / moon / lamp glow
+  const orb = document.getElementById("orb"), o = m.orb;
+  orb.style.opacity = o.o;
+  if (o.s) { orb.style.width = orb.style.height = o.s + "px"; orb.style.marginLeft = -o.s / 2 + "px"; orb.style.bottom = o.b; orb.style.left = o.l || "50%"; orb.style.background = o.bg; }
+  orb.style.boxShadow = o.glow || "none";
+  document.getElementById("waves").classList.toggle("on", !!m.waves);
+  document.documentElement.style.setProperty("--accent", m.a[0]);
+  document.documentElement.style.setProperty("--accent2", m.a[1]);
+  // swap particles: fade old out, bring new in
+  const old = document.getElementById("fx");
+  old.id = ""; old.classList.add("dim"); setTimeout(() => old.remove(), 1200);
+  const fx = document.createElement("div"); fx.className = "fx"; fx.id = "fx";
+  old.after(fx);
+  m.fx.forEach(([kind, list, n]) => spawn(fx, kind, list, n));
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = m.a[1];
+}
 
 draw();
 </script>
